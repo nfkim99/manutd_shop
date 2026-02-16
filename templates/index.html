@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>WE ARE UNITED</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 2rem;">Wear the colours. Live the passion.</p>
+        <a href="{{ url_for('shop') }}" class="btn-primary">SHOP THE NEW KITS</a>
+    </div>
+</header>
+
+<section class="container">
+    <h2 class="section-title">FEATURED KITS</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">
+                <!-- Using color placeholders for now, in real app would be images -->
+                <img src="https://placehold.co/300x300/DA291C/FFFFFF?text={{ product.name }}" alt="{{ product.name }}"
+                    style="width:100%; height:100%; object-fit:contain;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">{{ product.name }}</h3>
+                <span class="product-price">£{{ product.price }}</span>
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn-primary"
+                    style="display:block; margin-top:10px;">VIEW DETAILS</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

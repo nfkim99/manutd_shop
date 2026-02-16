@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="product-detail">
+        <div class="detail-image">
+            <img src="https://placehold.co/600x600/DA291C/FFFFFF?text={{ product.name }} Detail"
+                alt="{{ product.name }}">
+        </div>
+        <div class="detail-info">
+            <h1>{{ product.name }}</h1>
+            <p class="detail-price">£{{ product.price }}</p>
+            <p>{{ product.description }}</p>
+
+            <div class="add-to-cart-btn">
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn-primary"
+                    style="width:100%; display:block; padding: 15px;">ADD TO CART</a>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 20px;">
+                <h3>Product Details</h3>
+                <ul>
+                    <li>Official Manchester United Merchandise</li>
+                    <li>High-quality athletic fabric</li>
+                    <li>Embroidered crest</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

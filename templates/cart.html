@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+
+<div class="container" style="min-height: 60vh;">
+    <h1 class="section-title">YOUR BASKET</h1>
+
+    {% if cart %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            <tr>
+                <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="https://placehold.co/50x50/DA291C/FFFFFF?text={{ item.name[:3] }}" alt="Product"
+                            style="width:50px;">
+                        {{ item.name }}
+                    </div>
+                </td>
+                <td>£{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>£{{ item.price * item.quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-total">
+        Total: £{{ total }}
+    </div>
+
+    <div class="checkout-actions" style="margin-top:20px; text-align:right;">
+        <a href="{{ url_for('clear_cart') }}" style="color:red; margin-right:20px; text-decoration:underline;">Clear
+            Cart</a>
+        <a href="#" class="btn-primary">CHECKOUT NOW</a>
+    </div>
+
+    {% else %}
+    <div class="text-center" style="margin-top: 50px;">
+        <p style="font-size: 1.5rem; margin-bottom: 20px;">Your basket is currently empty.</p>
+        <a href="{{ url_for('shop') }}" class="btn-primary">START SHOPPING</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
